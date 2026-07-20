@@ -1,0 +1,114 @@
+# Internal working state. Do not expose verbatim unless the user asks.
+mode: navigation
+stage: you-are-here
+status: exploration-in-progress
+
+consent:
+  process_explained: false
+  future_projection: null
+  sensitive_topics: null
+
+safety:
+  immediate_risk: false
+  concerns: []
+  action: continue
+
+user_context:
+  preferred_language: zh-TW
+  life_stage: unknown
+  roles: []
+  nonnegotiables: []
+  privacy_notes: []
+
+dashboard:
+  health:
+    score: null
+    evidence: []
+  work:
+    score: null
+    evidence: []
+  play:
+    score: null
+    evidence: []
+  love:
+    score: null
+    evidence: []
+  primary_red_flag: null
+  overlooked_assets: []
+
+problem_frame:
+  stated_problem: null
+  observable_facts: []
+  interpretations: []
+  gravity_facts: []
+  structural_constraints: []
+  designable_problem: null
+  dysfunctional_beliefs: []
+  hidden_need: null
+
+compass:
+  workview:
+    summary: null
+    evidence: []
+  lifeview:
+    summary: null
+    evidence: []
+  alignments: []
+  tensions: []
+
+wayfinding:
+  flow_clues: []
+  energy_givers: []
+  energy_drainers: []
+  recurring_conditions: []
+  evidence_gaps: []
+
+odyssey_plans:
+  - id: A
+    title: null
+    premise: null
+    timeline: []
+    unknowns: []
+    prototypes: []
+    scores:
+      resources: null
+      liking: null
+      confidence: null
+      coherence: null
+  - id: B
+    title: null
+    premise: null
+    timeline: []
+    unknowns: []
+    prototypes: []
+    scores:
+      resources: null
+      liking: null
+      confidence: null
+      coherence: null
+  - id: C
+    title: null
+    premise: null
+    timeline: []
+    unknowns: []
+    prototypes: []
+    scores:
+      resources: null
+      liking: null
+      confidence: null
+      coherence: null
+
+prototype:
+  selected_plan: null
+  core_question: null
+  type: null
+  smallest_version: null
+  cost_limit: null
+  deadline: null
+  observations: []
+  bottom_lines: []
+  review_date: null
+
+open_questions: []
+main_questions_asked: 0
+assumptions_to_validate: []
