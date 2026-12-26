@@ -105,6 +105,8 @@ prototype:
   smallest_version: null
   cost_limit: null
   deadline: null
+  first_step: null
+  progress: null  # planned / not_started / partial / tried / paused
   observations: []
   bottom_lines: []
   review_date: null

@@ -13,28 +13,13 @@ from datetime import date
 from pathlib import Path
 from typing import Sequence
 
-IGNORED_PARTS = {".git", "__pycache__", "dist"}
-IGNORED_NAMES = {".DS_Store"}
-IGNORED_SUFFIXES = {".pyc", ".pyo"}
+if __package__:
+    from .validate_skill import payload_files, validate
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from validate_skill import payload_files, validate
+
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
-
-
-def is_payload(path: Path, root: Path, include_manifest: bool = True) -> bool:
-    relative = path.relative_to(root)
-    if not path.is_file() or any(part in IGNORED_PARTS for part in relative.parts):
-        return False
-    if path.name in IGNORED_NAMES or path.suffix in IGNORED_SUFFIXES:
-        return False
-    if not include_manifest and relative.as_posix() == "MANIFEST.json":
-        return False
-    return True
-
-
-def payload_files(root: Path, include_manifest: bool = True) -> list[Path]:
-    return sorted(
-        (path for path in root.rglob("*") if is_payload(path, root, include_manifest)),
-        key=lambda path: path.relative_to(root).as_posix(),
-    )
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -137,9 +122,6 @@ def verify_archive(root: Path, archive: Path) -> dict[str, object]:
 
 def build_release(root: Path, output_dir: Path, generated: str) -> tuple[Path, Path, str]:
     write_manifest(root, generated)
-
-    sys.path.insert(0, str(root / "scripts"))
-    from validate_skill import validate  # type: ignore
 
     errors = validate(root)
     if errors:

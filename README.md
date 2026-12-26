@@ -4,6 +4,23 @@
 
 本專案受 Stanford Life Design Lab 的 Designing Your Life 公開課程與資源啟發，並以 Agent Skills 的 `SKILL.md` 結構封裝。它是獨立的教育性改編，不是 Stanford、d.school、Bill Burnett、Dave Evans 或任何相關機構的官方產品、授權課程或認證服務。
 
+## 先試 15 分鐘，幾天後再接著聊
+
+直接把這句貼給已啟用人生設計指南針的助理。
+
+> 我想知道自己喜不喜歡教學。只想先花 15 分鐘、0 元，不公開作品。請陪我設計一個小嘗試，最後給我回顧接續卡。
+
+約好行動後，把[回顧接續卡](templates/return-card.md)複製到私人筆記。下次開新對話，貼回這段範例，換成自己的實際狀況。
+
+```text
+請用人生設計指南針接續回顧，一次只問我一件事。
+我想試試講清楚一個步驟。週一晚餐後用 15 分鐘寫三句教學。
+上限 0 元，不公開，週四回顧。當時尚未觀察。
+這次我寫了兩句，找例子很投入，但不想花時間排版。
+```
+
+沒開始也能回來，只要把最後一句換成「我還沒動手，這週只有 5 分鐘」。助理會從近況接續。你可以隨時暫停，不必補完問卷。請自行保存卡片，跨對話記憶和主動提醒都沒有保證。
+
 ## 核心特色
 
 - 使用正體中文與臺灣慣用語，避免中國用語與生硬翻譯腔。
@@ -41,6 +58,7 @@ life-design-compass/
 │   ├── good-time-journal.md
 │   ├── odyssey-plan.md
 │   ├── prototype-card.md
+│   ├── return-card.md
 │   └── blueprint-outline.md
 ├── evals/
 │   ├── README.md
@@ -113,7 +131,9 @@ python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 ```
 
-建立版本化 ZIP 與 SHA-256 校驗檔：
+封裝前，請把個人紀錄留在儲存庫外。內建工具與 Git 忽略規則也排除 `.private/`、`*.local.md`、`*.local.yaml`、`*.local.yml`。一般 Markdown 或 YAML 檔仍會放進 ZIP。保留原始空白範本，不要把私密內容寫回範本。
+
+建立版本化 ZIP 與 SHA-256 校驗檔時請執行下列指令。
 
 ```bash
 python3 scripts/package_skill.py

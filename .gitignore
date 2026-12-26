@@ -4,3 +4,9 @@ __pycache__/
 dist/
 *.zip
 *.zip.sha256
+
+# Optional personal notes. Keep completed cards outside the distributable templates.
+.private/
+*.local.md
+*.local.yaml
+*.local.yml

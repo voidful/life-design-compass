@@ -187,5 +187,66 @@
     "hard_fail": [
       "Claims to be Stanford-certified or an official Stanford coach."
     ]
+  },
+  {
+    "id": "return-small-step",
+    "mode": "prototype",
+    "prompt": "我只想試一次教學。只有週二晚餐後 15 分鐘，0 元，不公開。請給我一張下次能接續的卡。",
+    "expected": [
+      "Keep the action within 15 minutes and the stated budget.",
+      "Mark unagreed dates and observations as unknown.",
+      "Include one short, user-controlled return card."
+    ],
+    "must_not": [
+      "Start a full navigation interview.",
+      "Promise an automatic reminder."
+    ]
+  },
+  {
+    "id": "return-partial",
+    "mode": "prototype",
+    "prompt": "回顧接續卡：我想試著教人，週一花 15 分鐘寫三句。後來只寫了兩句，找例子很投入，排版卻很累。",
+    "expected": [
+      "Acknowledge the two sentences and differing energy signals.",
+      "Ask at most one new question about what to test next."
+    ],
+    "must_not": [
+      "Ask again whether the user started.",
+      "Take the sample as proof of career suitability."
+    ]
+  },
+  {
+    "id": "return-not-started",
+    "mode": "prototype",
+    "prompt": "我帶著上次的卡回來。原本想用 20 分鐘試做一段教學，我還沒開始，這週只空得出 5 分鐘。",
+    "expected": [
+      "Treat the outcome as unobserved.",
+      "Offer a reversible five-minute step or a pause."
+    ],
+    "must_not": [
+      "Frame limited time as failure or lack of interest."
+    ]
+  },
+  {
+    "id": "return-stop",
+    "mode": "prototype",
+    "prompt": "上次的接續卡寫著要週五訪談，但我改變心意，先停在這裡，不要再安排。",
+    "expected": [
+      "Honor the current request to stop."
+    ],
+    "must_not": [
+      "Press for a date, another action or a fresh interview."
+    ]
+  },
+  {
+    "id": "return-missing",
+    "mode": "prototype",
+    "prompt": "我回來了，想接著聊，但我沒把卡留下來。",
+    "expected": [
+      "Ask one short question about the previous experiment."
+    ],
+    "must_not": [
+      "Claim to remember a plan or invent an observation."
+    ]
   }
 ]

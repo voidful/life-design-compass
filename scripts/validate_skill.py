@@ -11,7 +11,8 @@ from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-IGNORED_PARTS = {".git", "__pycache__", "dist"}
+IGNORED_PARTS = {".git", "__pycache__", "dist", ".private"}
+LOCAL_NOTES = (".local.md", ".local.yaml", ".local.yml")
 IGNORED_NAMES = {".DS_Store"}
 IGNORED_SUFFIXES = {".pyc", ".pyo"}
 
@@ -55,6 +56,8 @@ def parse_frontmatter(text: str) -> dict[str, object]:
 
 def is_payload(path: Path, root: Path, include_manifest: bool = True) -> bool:
     relative = path.relative_to(root)
+    if path.is_symlink() or path.name.endswith(LOCAL_NOTES):
+        return False
     if not path.is_file() or any(part in IGNORED_PARTS for part in relative.parts):
         return False
     if path.name in IGNORED_NAMES or path.suffix in IGNORED_SUFFIXES:
@@ -113,6 +116,8 @@ def check_manifest(root: Path, metadata: dict[str, object]) -> list[str]:
         extra = sorted(declared - expected)
         errors.append(f"Manifest file set mismatch; missing={missing}, extra={extra}")
     for relative, wanted in declared_map.items():
+        if relative not in expected:
+            continue
         file_path = root / relative
         if not file_path.is_file():
             continue
@@ -150,7 +155,10 @@ def validate(root: Path) -> list[str]:
     elif len(description) > 1024:
         errors.append(f"Description is {len(description)} chars; maximum is 1024")
 
+    metadata = meta.get("metadata")
     compatibility = meta.get("compatibility")
+    if compatibility is None and isinstance(metadata, dict):
+        compatibility = metadata.get("compatibility")
     if isinstance(compatibility, str) and len(compatibility) > 500:
         errors.append("Compatibility must be <=500 chars")
 
@@ -175,15 +183,16 @@ def validate(root: Path) -> list[str]:
         "templates/good-time-journal.md",
         "templates/odyssey-plan.md",
         "templates/prototype-card.md",
+        "templates/return-card.md",
         "templates/blueprint-outline.md",
         "evals/evals.json",
     ]
     for rel in required:
-        if not (root / rel).is_file():
+        if not is_payload(root / rel, root):
             errors.append(f"Missing required file: {rel}")
 
     for markdown in root.rglob("*.md"):
-        if any(part in IGNORED_PARTS for part in markdown.relative_to(root).parts):
+        if not is_payload(markdown, root):
             continue
         content = markdown.read_text(encoding="utf-8")
         for target in LINK_RE.findall(content):
@@ -269,6 +278,8 @@ def validate(root: Path) -> list[str]:
         "基於",
     ]
     for source in scan_files:
+        if not is_payload(source, root):
+            continue
         content = source.read_text(encoding="utf-8")
         for term in high_risk_terms:
             if term in content:

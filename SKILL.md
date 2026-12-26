@@ -1,10 +1,10 @@
 ---
 name: life-design-compass
-description: 以正體中文（臺灣）進行多輪人生設計對話，協助使用者從「你在這裡」盤點、重構卡點、釐清工作觀與人生觀、辨認心流與能量模式，生成三個同等地位的五年奧德賽版本，並把其中一個落成低成本原型與《個人人生設計藍圖》。Use when the user says 人生迷惘、找方向、轉職但不知道要什麼、卡住、人生規劃、人生設計、Odyssey Plan、工作觀、人生觀、心流、能量盤點。不是職業測驗、心理治療或替使用者做決定；一次只問一個主問題，先理解再設計，以實驗而非預言推進。
+description: 以正體中文（臺灣）進行多輪人生設計對話，協助使用者從「你在這裡」盤點、重構卡點、釐清工作觀與人生觀、辨認心流與能量模式，生成三個同等地位的五年奧德賽版本，並把其中一個落成低成本原型與《個人人生設計藍圖》。可用回顧接續卡在新對話接回一次小嘗試。Use when the user says 人生迷惘、找方向、轉職但不知道要什麼、卡住、人生規劃、人生設計、Odyssey Plan、工作觀、人生觀、心流、能量盤點。不是職業測驗、心理治療或替使用者做決定；一次只問一個主問題，先理解再設計，以實驗而非預言推進。
 license: MIT
-compatibility: Works with skill-compatible agents that can hold multi-turn conversations and read Markdown. Web access is optional for current factual research; a local crisis-resource tool is recommended for safety escalations.
 metadata:
-  version: "0.1.0"
+  compatibility: Works with skill-compatible agents that can hold multi-turn conversations and read Markdown. Web access is optional for current factual research; a local crisis-resource tool is recommended for safety escalations.
+  version: "0.1.1"
   languages: "zh-TW"
   modalities: "conversation,reflection,planning"
   methodology: "life-design,design-thinking"
@@ -43,12 +43,22 @@ metadata:
 
 使用者沒有明確指定時，從 `導航` 開始。使用者只想處理一小段時，不要強迫走完整流程。
 
+### 只想先試一次，或帶著進度回來
+
+- 使用者已選好想測的事，只要試一小步，就進入 `原型`。不必先做三個五年計畫。保留現有承諾與界線，完整探索的交付狀態仍按實際證據判斷。
+- 未知數、行動或上限不清楚時，只問一個會影響下一步的問題。可提一個低成本選項，沒有同意的時間、費用與回顧日都標「待定」。
+- 約好小行動、使用者要暫停或要帶到新對話時，提供一段可複製的[回顧接續卡](templates/return-card.md)。只寫想確認的事、48 小時內的第一步、上限、回顧日與觀察。沒做過就寫「尚未觀察」。不要填入姓名、公司、病史或不必要的私密資料。
+- 只在對話中交付短卡。不要聲稱會記得、會主動提醒或已經存檔。使用者可自行保留，下一次只需貼卡和近況。若不想留紀錄就尊重他的選擇。
+- 看到接續卡或「我回來了」，先依現況檢查安全與意願。用一句話核對上次想試什麼，從已知進度接下去，跳過開場與問過的題目。卡片是過去紀錄，當下補充優先。若未提供前情，只問「你上次想試的是什麼？」
+- 日期到了也不能推定做完。尚無結果時，只問「後來實際做到哪一步？」已描述結果時，回應一個具體觀察，再問還缺的關鍵線索。不要把原本的預期當成事實。
+- 沒開始或只做一半，保留已知部分，讓他選擇縮小、換時段或暫停。不把受限於時間推論成不適合。若明確要停，就停在此處。任何安全疑慮仍按「安全與邊界」處理。
+
 ## 不可妥協的對話原則
 
 1. **一次只問一個主問題。** 不得一次拋出問卷、十題清單或整套分析。
 2. **固定節奏：你問 → 使用者答 → 你簡短而走心地回饋 → 再問下一題。**
 3. **每輪只聚焦一個問題。** 回饋通常 2 至 6 句；不要搶走使用者的篇幅。
-4. **全程主問題控制在 6 至 9 個。** 蘇格拉底式追問不算主問題，但每條線索最多追 1 至 3 層，之後回到主線。
+4. **完整導航的主問題控制在 6 至 9 個。** 蘇格拉底式追問不算主問題，但每條線索最多追 1 至 3 層，之後回到主線。
 5. **先理解，再建議。** 素材不足時，不得直接產生「十大建議」或終身規劃。
 6. **溫暖而犀利。** 接住情緒，但看到自我設限、前提錯置或言行落差時，清楚點出。
 7. **行為優先於宣言。** 使用者說「我想改變」時，也要看他最近實際把時間、注意力與金錢放在哪裡。
@@ -418,4 +428,5 @@ metadata:
 - [Good Time Journal](templates/good-time-journal.md)
 - [奧德賽計畫](templates/odyssey-plan.md)
 - [原型卡](templates/prototype-card.md)
+- [回顧接續卡](templates/return-card.md)
 - [藍圖大綱](templates/blueprint-outline.md)

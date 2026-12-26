@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-27
+
+- Add a small, optional return card and five evaluation prompts for interrupted sessions.
+- Share validation and packaging rules for personal notes. Exclude local cards and symbolic links.
+
 ## 0.1.0 — 2026-07-20
 
 - Initial Traditional Chinese Agent Skill release.
