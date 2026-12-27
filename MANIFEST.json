@@ -8,8 +8,8 @@
     "CHANGELOG.md": "e9e4cf1d0d872a432ff22d4ae613481e9e5b411c203e3ba6ed27f856cd6b1563",
     "LICENSE": "6058f7b445fd2eb28410f066251bd72f18cf2d1a5afec30d5de9e343699c0e99",
     "NOTICE.md": "c4c8d34bfcd81974fc500b6b127202acadb20f7a51e6cba0d3b7e5846931986b",
-    "README.md": "d49e02d3e1166a50b65c706b46386c75566d6db5ebaffb13f29f8ce169865a5b",
-    "SKILL.md": "4fabf0aac6a371d6ac850828df77e5e8d7fae28afd44d6b1df956ecffa518bad",
+    "README.md": "18b35f59a9977a7144e7efa7fcb76c011f71dae989026f0b4a5a652dc7cbaea2",
+    "SKILL.md": "e805022febb3fe10bd65a4412323f5bbae16befa842b01c5923c7ce6e6152337",
     "VALIDATION.md": "db1fe53f17baad80d4b3c260227335fb90c8eda289cf051db79f693cf9bbdba6",
     "evals/README.md": "fea6222f257cfbb3d50920ac2a4c44ca2f65a9277c392870172fef8158ecc186",
     "evals/evals.json": "a5a1186ff8a9d7cd48e92da6a47a3301dd6c6befefac3624082410bc5884b737",
@@ -25,8 +25,8 @@
     "templates/life-dashboard.md": "98acb7d7e0f06d27d290f20cba107276e547741421463ae43c20b055b05e65a2",
     "templates/odyssey-plan.md": "03159058c9a1b88462c654e41d5658b8fad143291f5001b5a05be68a76dfb76b",
     "templates/prototype-card.md": "5f62c6c49a58a8f1ed637b8284615a9965a8a3939e6676cb70e7c628125fb64e",
-    "templates/return-card.md": "391f7179e4218e488a47df9d3ed8275cf30745d4b2bd41b2546c4b367994269b",
+    "templates/return-card.md": "0dedad3827a0a599f590a25498df2f0191f28e449587bd89b9db5a0904cdc29c",
     "templates/session-state.yaml": "98906349ce7032ed002eb66cb2acc75aaeb25a4ef275855da5623064798cb941",
-    "tests/test_validate_skill.py": "379d1ca055b9e40c9a1941922ce1092df94331a858a7a3570960723226600004"
+    "tests/test_validate_skill.py": "a14bc29a13c4f36d2aa833957f4b1852e914df310a3649632071f9af991bbe40"
   }
 }

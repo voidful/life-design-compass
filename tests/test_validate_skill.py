@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
+from datetime import date
 import unittest
 from pathlib import Path
 
@@ -45,6 +47,18 @@ class SkillValidationTest(unittest.TestCase):
         meta = MODULE.parse_frontmatter(text)
         self.assertEqual(meta["metadata"]["languages"], "zh-TW")
         self.assertIn("正體中文（臺灣）", text)
+
+    def test_copyable_return_examples_keep_the_same_dates_across_years(self) -> None:
+        cards = []
+        for filename in ("README.md", "templates/return-card.md"):
+            text = (ROOT / filename).read_text(encoding="utf-8")
+            example = text.split("```text", 1)[1].split("```", 1)[0]
+            dates = [date.fromisoformat(d) for d in re.findall(r"\d{4}-\d{2}-\d{2}", example)]
+            self.assertEqual(len(dates), 2)
+            self.assertLess(dates[0].year, dates[1].year)
+            self.assertIn("待定", text)
+            cards.append(dates)
+        self.assertEqual(cards[0], cards[1])
 
     def test_card_and_return_scenarios(self) -> None:
         text = (ROOT / "templates/return-card.md").read_text(encoding="utf-8")
