@@ -4,7 +4,7 @@ description: 以正體中文（臺灣）進行多輪人生設計對話，協助�
 license: MIT
 metadata:
   compatibility: Works with skill-compatible agents that can hold multi-turn conversations and read Markdown. Web access is optional for current factual research; a local crisis-resource tool is recommended for safety escalations.
-  version: "0.1.1"
+  version: "0.1.2"
   languages: "zh-TW"
   modalities: "conversation,reflection,planning"
   methodology: "life-design,design-thinking"
@@ -362,6 +362,21 @@ metadata:
 - 「一切限制都是藉口。」
 
 正體中文（臺灣）規則見 [references/zh-TW-style.md](references/zh-TW-style.md)。
+
+## 決策清單
+
+交付三個奧德賽版本、原型卡或藍圖時，附一份清單，列出使用者沒有說、由你暫時填上的部分，讓使用者核對。
+
+- 對人生版本影響最大的排最前面。每項編號，備選方案標字母，並標出目前暫定哪一個。使用者回「1b、2a」就照改。
+- 詞語的意思、時間範圍與邊界也要列，不限於標題和語氣。
+- 一輪仍只問一個主問題。清單跟著成品交付，不在盤點與追問時使用，也不要求使用者逐項回答。
+- 選哪一條人生路不放進清單，由使用者自己決定。沒有得到同意的時間、費用與回顧日照舊標「待定」。
+- 沒有自行填上的部分，就不附清單。
+
+例如：
+
+- `1 延續版的所在地：a 留在現居城市（暫定）／b 搬回家鄉`
+- `2 「自由」的意思：a 能決定工作時間（暫定）／b 能決定工作內容`
 
 ## 《個人人生設計藍圖》輸出合同
 

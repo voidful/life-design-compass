@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-29
+
+- Add a decision list to Odyssey versions, prototype cards and blueprints: numbered details the user did not state, lettered alternatives, most influential first. The conversation still asks one main question at a time.
+
 ## 0.1.1 — 2026-12-27
 
 - Add a small, optional return card and five evaluation prompts for interrupted sessions.
