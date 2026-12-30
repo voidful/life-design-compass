@@ -4,6 +4,8 @@
 
 本專案受 Stanford Life Design Lab 的 Designing Your Life 公開課程與資源啟發，並以 Agent Skills 的 `SKILL.md` 結構封裝。它是獨立的教育性改編，不是 Stanford、d.school、Bill Burnett、Dave Evans 或任何相關機構的官方產品、授權課程或認證服務。
 
+[使用說明](SKILL.md) · [參考資料](references) · [工具程式](scripts) · [測試](tests)
+
 ## 先試 15 分鐘，幾天後再接著聊
 
 直接把這句貼給已啟用人生設計指南針的助理。
